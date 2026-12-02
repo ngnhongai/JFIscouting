@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch Scouting Đà Lạt</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Lịch scouting phim ngắn tại Đà Lạt, 15–19.12.2026">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 24 15h-4l7 10H5l7-10H8z' fill='%231d5446'/%3E%3Crect x='14' y='25' width='4' height='6' fill='%231d5446'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: sky header, sticky day nav, each day = light ruler (when the sun is) + call-sheet timeline */
+:root{
+  color-scheme:light;
+  --mist:#f3f7f6; --paper:#ffffff; --ink:#16292c; --soft:#52676a; --line:#d9e4e2;
+  --pine:#1d5446; --pink:#ad3a71; --pink-wash:#fbe8f1;
+  --sun:#d98a00; --sun-ink:#7a4d00; --sun-wash:#fff3d9;
+  --blue:#4a6fb0; --blue-wash:#e7eefb; --leaf:#5f8433; --slate:#7a8d91;
+  --warn:#8f3a17; --warn-wash:#fdede4;
+  --display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 15px/1.6 var(--body)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--pine)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);line-height:1.3}
+.btn:hover{border-color:var(--pine)}
+.btn.primary{background:var(--pine);border-color:var(--pine);color:#fff}
+.btn.danger{color:var(--warn);border-color:#eac3b2}
+.btn.small{padding:4px 11px;font-size:12.5px}
+
+/* sky header */
+.sky{position:relative;background:linear-gradient(180deg,#d9e8f8 0%,#f6e3f0 48%,#ffeccb 76%,#fff5e6 100%);overflow:hidden}
+.sky .wrap{position:relative;z-index:1;padding-top:38px;padding-bottom:150px}
+.project{margin:0 0 10px;font-weight:600;color:var(--pine)}
+h1{font-size:clamp(2.7rem,9vw,5.6rem);font-weight:800;letter-spacing:-.025em}
+.dates{font-family:var(--display);font-size:clamp(1.15rem,3.4vw,1.7rem);font-weight:600;color:var(--pink);margin:8px 0 0;font-variant-numeric:tabular-nums}
+.intro{max-width:58ch;margin:12px 0 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:170px;display:block}
+
+.status{margin-top:-44px;position:relative;z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;box-shadow:0 10px 30px -18px rgba(22,41,44,.35)}
+.status b{font-family:var(--display);font-size:1.15rem}
+.status .sub{color:var(--soft);font-size:13.5px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(243,247,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:14px}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;align-items:center}
+nav .btn{white-space:nowrap}
+nav .spacer{flex:1}
+#editBtn{position:sticky;right:0;box-shadow:-10px 0 14px 4px var(--mist)}
+#editBtn[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.editbanner{background:var(--pink-wash);color:var(--pink);font-weight:600;text-align:center;padding:8px 16px;font-size:13.5px}
+
+section{scroll-margin-top:64px;padding-top:44px}
+.dayhead{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start}
+.daynum{font-family:var(--display);font-weight:800;font-size:clamp(3rem,10vw,5rem);line-height:.9;color:var(--pink);font-variant-numeric:tabular-nums;text-align:center}
+.daynum small{display:block;font:600 12.5px/1.8 var(--body);color:var(--soft)}
+.dayhead h2{font-size:clamp(1.35rem,4vw,2rem);font-weight:800}
+.dayhead p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.dayactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* light ruler */
+.light{margin:20px 0 6px}
+.sunline{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.sunline b{font-weight:700}
+.ruler{position:relative;height:46px;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.seg{position:absolute;bottom:6px;height:12px;border-radius:4px;border:1.5px solid #fff;padding:0;min-width:5px;background:var(--c)}
+.sunmark{position:absolute;top:0;bottom:0;width:2px;background:var(--sun)}
+.sunmark::after{content:"";position:absolute;top:7px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:2px solid #fff}
+.ticks{position:relative;height:20px;font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+
+.t-move{--c:var(--slate)} .t-scout{--c:var(--pine)} .t-sun{--c:var(--sun)} .t-eat{--c:var(--pink)} .t-rest{--c:var(--blue)} .t-free{--c:var(--leaf)}
+
+ol.timeline{list-style:none;margin:10px 0 0;padding:0}
+.ev{display:grid;grid-template-columns:68px 22px 1fr;scroll-margin-top:80px}
+.time{font-family:var(--display);font-weight:600;font-size:1.08rem;text-align:right;padding-top:11px;font-variant-numeric:tabular-nums;line-height:1.25}
+.time span{display:block;font:400 12px/1.4 var(--body);color:var(--soft);white-space:nowrap}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--line)}
+.rail::after{content:"";position:absolute;left:5px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--mist)}
+.card{margin:4px 0 6px;padding:9px 14px 11px;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.ev.t-scout .card,.ev.t-eat .card{background:var(--paper);border:1px solid var(--line)}
+.ev.t-sun .card{background:var(--sun-wash);border:1px solid #f1d59a}
+.ev.opt .card{background:transparent;border:1.5px dashed #a9bcb9}
+.ev.now .card{outline:3px solid var(--pink);outline-offset:1px}
+.card h3{font-family:var(--body);font-size:15.5px;font-weight:700;line-height:1.4}
+.card p{margin:4px 0 0;color:var(--soft);white-space:pre-line}
+.ev.t-sun .card p{color:var(--sun-ink)}
+.kind{display:inline-block;font-size:11.5px;font-weight:700;color:var(--c);margin-right:8px}
+.ev.t-sun .kind{color:var(--sun-ink)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:0 9px;background:var(--blue-wash);color:var(--blue);margin-right:8px}
+.tag.warn{background:var(--warn-wash);color:var(--warn)}
+.tag.pick{background:var(--pink-wash);color:var(--pink)}
+.card .note,.item .note{margin-top:8px;background:var(--warn-wash);color:var(--warn);border-radius:8px;padding:7px 11px;font-size:13.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;align-items:center}
+.addrow{margin:8px 0 0 90px}
+
+h2.sec{font-size:clamp(1.5rem,4.5vw,2.2rem);font-weight:800}
+.lead{margin:8px 0 18px;color:var(--soft);max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.item h3{font-family:var(--body);font-size:15.5px;font-weight:700;line-height:1.4}
+.item p{margin:5px 0 0;color:var(--soft);font-size:13.8px;white-space:pre-line}
+.item .best{color:var(--ink);font-weight:500}
+.item .links{margin-top:auto;padding-top:10px}
+.grouphead{font-size:1.15rem;margin:22px 0 10px;font-weight:600;color:var(--pine)}
+.todos{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.todos li{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-top:1px solid var(--line)}
+.todos li:first-child{border-top:0}
+.todos input{width:19px;height:19px;margin-top:3px;accent-color:var(--pine);flex:none}
+.todos label{flex:1;min-width:0}
+.todos li.done label{color:var(--soft);text-decoration:line-through}
+.totals{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.total{flex:1 1 250px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 18px;font-size:13.5px;color:var(--soft)}
+.total strong{display:block;font-family:var(--display);font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;color:var(--pine);font-variant-numeric:tabular-nums}
+.missing{margin:0 0 12px;background:var(--warn-wash);color:var(--warn);border-radius:10px;padding:9px 13px;font-size:13.5px}
+.costs{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px;gap:4px 14px;padding:11px 16px;border-top:1px solid var(--line);align-items:start}
+.crow:first-child{border-top:0}
+.crow.head{background:#eef4f3;font-size:12.5px;font-weight:700;color:var(--pine);padding-top:8px;padding-bottom:8px}
+.cname{min-width:0;overflow-wrap:anywhere}
+.cname b{display:block;line-height:1.45}
+.cname label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.cname input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--pine);flex:none}
+.cname small{display:block;color:var(--soft);font-size:13px;line-height:1.5;margin-top:2px;white-space:pre-line}
+.cname .btn{margin-top:7px}
+.amt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.crow.off .amt{color:var(--soft);font-weight:400}
+.amt small{display:none}
+.price{color:var(--ink)!important;font-weight:700;font-size:15px!important}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tags .tag{margin:0}
+.tag.ok{background:#e6f2dc;color:#42661f}
+footer{padding:44px 0 60px;color:var(--soft);font-size:13px}
+footer p{max-width:75ch;white-space:pre-line}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100vw - 24px));max-height:90vh;box-shadow:0 30px 80px -20px rgba(22,41,44,.5);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(22,41,44,.4)}
+dialog form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog h2{grid-column:1/-1;font-size:1.35rem}
+.field{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.field.half{grid-column:auto}
+.field input,.field select,.field textarea{border:1px solid #bfd0cd;border-radius:9px;padding:8px 10px;font-weight:400;font-size:15px;background:#fff;width:100%}
+.field textarea{min-height:74px;resize:vertical}
+.field.check{flex-direction:row;align-items:center;gap:9px}
+.field.check input{width:18px;height:18px;accent-color:var(--pine)}
+.formfoot{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.formfoot .spacer{flex:1}
+.error{grid-column:1/-1;color:var(--warn);margin:0;font-size:13.5px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;display:flex;gap:14px;align-items:center;z-index:20;max-width:calc(100vw - 24px);font-size:14px}
+.toast button{background:none;border:0;color:#ffd98a;font-weight:700;padding:0}
+@media (max-width:560px){
+  .ev{grid-template-columns:54px 20px 1fr}
+  .time span{font-size:11px}
+  .time{font-size:.95rem}
+  .card{padding:8px 11px 10px}
+  .addrow{margin-left:70px}
+  .dayhead{gap:4px 12px}
+  .field.half{grid-column:1/-1}
+  .crow{grid-template-columns:1fr 1fr}
+  .crow.head{display:none}
+  .cname{grid-column:1/-1}
+  .amt{text-align:left}
+  .amt small{display:block;font:400 11.5px/1.4 var(--body);color:var(--soft)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="wrap">
+    <p class="project" id="project">Just Frame It</p>
+    <h1 id="title">Scouting Đà Lạt</h1>
+    <p class="dates" id="dates">15–19.12.2026</p>
+    <p class="intro" id="intro"></p>
+    <div class="hero-actions">
+      <a class="btn primary" id="listLink" href="https://maps.app.goo.gl/7ZsTa18mu5daDBxcA" target="_blank" rel="noopener">Mở danh sách địa điểm trên Google Maps</a>
+      <button class="btn" id="editMeta" type="button" hidden>Sửa phần đầu trang</button>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 92 C150 40 260 70 390 82 C520 94 620 22 780 48 C930 72 1040 36 1200 56 V170 H0Z" fill="#b9cbd9"/>
+    <path d="M0 126 C170 78 330 124 500 110 C690 94 810 130 960 96 C1060 74 1140 92 1200 86 V170 H0Z" fill="#7fa393"/>
+    <path d="M0 150 C200 116 380 160 610 134 C840 108 1000 158 1200 128 V170 H0Z" fill="#dc8fb4"/>
+    <path d="M0 170 C240 142 470 176 730 156 C940 140 1080 164 1200 154 V170Z" fill="#f3f7f6"/>
+    <g fill="#1d5446">
+      <rect x="947" y="86" width="5" height="54"/>
+      <path d="M950 46 L964 74 L956 72 L972 94 L958 91 L977 114 L923 114 L942 91 L928 94 L944 72 L936 74Z"/>
+    </g>
+  </svg>
+</header>
+
+<div class="wrap"><div class="status" id="status" role="status"><b>Đang tải lịch trình…</b></div></div>
+
+<nav aria-label="Các phần của trang"><div class="wrap" id="nav"></div></nav>
+<div class="editbanner" id="banner" role="status" hidden></div>
+
+<main class="wrap">
+  <div id="days"></div>
+  <section id="sec-costs" hidden></section>
+  <section id="sec-stays" hidden></section>
+  <section id="sec-places" hidden></section>
+  <section id="sec-food" hidden></section>
+  <section id="sec-todos" hidden></section>
+</main>
+<footer class="wrap"><p id="footnote"></p></footer>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const TYPES={move:"Di chuyển",scout:"Scouting",sun:"Bình minh, hoàng hôn",eat:"Ăn uống",rest:"Nghỉ ngơi",free:"Tự do"};
+const state={days:[],events:[],costs:[],stays:[],places:[],food:[],todos:[],meta:null,budget:null,extra:new Set(),loaded:new Set(),editing:false,canEdit:false,offline:false,db:null};
+const $=id=>document.getElementById(id);
+
+function h(tag,attrs,...kids){
+  const el=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(v===null||v===undefined||v===false) continue;
+    if(k==="on") for(const [ev,fn] of Object.entries(v)) el.addEventListener(ev,fn);
+    else if(k==="class") el.className=v;
+    else if(k==="style") el.style.cssText=v;
+    else el.setAttribute(k,v===true?"":v);
+  }
+  for(const kid of kids.flat()) if(kid!==null&&kid!==undefined&&kid!==false&&kid!=="") el.append(kid.nodeType?kid:String(kid));
+  return el;
+}
+const str=v=>typeof v==="string"?v:"";
+const safeUrl=u=>/^https:\/\//i.test(str(u))?u:null;
+const mins=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(str(t));return m?+m[1]*60+ +m[2]:null};
+const hhmm=n=>{n=Math.max(0,Math.min(1439,n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")};
+const typeOf=e=>TYPES[e.type]?e.type:"free";
+const eventsOf=day=>state.events.filter(e=>e.day===day).sort((a,b)=>(mins(a.start)??0)-(mins(b.start)??0));
+const mapLink=(u,label)=>safeUrl(u)?h("a",{class:"btn small",href:u,target:"_blank",rel:"noopener"},label||"Mở Google Maps"):null;
+const editBtn=(col,item,label)=>state.editing?h("button",{class:"btn small",type:"button",on:{click:()=>openForm(col,item)}},label||"Sửa"):null;
+const addBtn=(col,preset,label)=>state.editing?h("button",{class:"btn",type:"button",on:{click:()=>openForm(col,null,preset)}},"+ "+label):null;
+
+/* Vietnam time, whatever the viewer's device says */
+function vnNow(){const d=new Date(Date.now()+7*3600e3).toISOString();return{date:d.slice(0,10),time:d.slice(11,16)}}
+function currentEvent(){
+  const {date,time}=vnNow(),list=eventsOf(date),t=mins(time);
+  let now=null,next=null;
+  list.forEach((e,i)=>{
+    const s=mins(e.start); if(s===null) return;
+    const end=mins(e.end)??(list[i+1]?mins(list[i+1].start):s+60);
+    if(s<=t&&t<end&&!e.optional) now=e;
+    if(s>t&&!next&&!e.optional) next=e;
+  });
+  return{now,next};
+}
+function renderStatus(){
+  if(!state.loaded.has("days")||!state.loaded.has("events")||!state.days.length) return;
+  const box=$("status"),{date}=vnNow(),first=state.days[0].id,last=state.days[state.days.length-1].id;
+  const open=state.todos.filter(t=>!t.done).length;
+  const kids=[];
+  if(date<first){
+    const n=Math.round((Date.parse(first)-Date.parse(date))/864e5);
+    kids.push(h("b",{},"Còn "+n+" ngày nữa khởi hành"));
+  }else if(date<=last){
+    const {now,next}=currentEvent();
+    kids.push(h("b",{},now?"Đang: "+now.title:"Hôm nay"));
+    if(next) kids.push(h("span",{},"Tiếp theo lúc "+next.start+": "+next.title));
+  }else kids.push(h("b",{},"Chuyến scouting đã kết thúc"));
+  if(state.costs.length){const t=totals(),n=party().people;kids.push(h("button",{class:"btn small",type:"button",on:{click:()=>go("sec-costs")}},"Dự trù "+money(t.lo/n,t.hi/n)+" mỗi người"))}
+  if(open) kids.push(h("button",{class:"btn small",type:"button",on:{click:()=>go("sec-todos")}},open+" việc cần chốt trước chuyến đi"));
+  box.replaceChildren(...kids);
+}
+const go=id=>$(id)?.scrollIntoView({block:"start"});
+
+function renderRuler(day,list){
+  const rise=mins(day.sunrise),set=mins(day.sunset);
+  if(rise===null||set===null) return null;
+  const A=240,B=1320,pct=m=>Math.max(0,Math.min(100,(m-A)/(B-A)*100));
+  const dawn=mins(day.dawn)??rise-23,gm=mins(day.gmEnd)??rise+30,ge=mins(day.geStart)??set-30,dusk=mins(day.dusk)??set+23;
+  const stops=[["#c3cde0",0],["#c3cde0",pct(dawn-20)],["#b4c6ee",pct(dawn)],["#ffd98f",pct(rise)],["#ffe9bd",pct(gm)],["#eef7fb",pct(gm+50)],["#eef7fb",pct(ge-50)],["#ffe9bd",pct(ge)],["#ffcf8a",pct(set)],["#c9bfe3",pct(dusk)],["#c3cde0",pct(dusk+30)],["#c3cde0",100]];
+  const ruler=h("div",{class:"ruler",style:"background:linear-gradient(90deg,"+stops.map(s=>s[0]+" "+s[1].toFixed(2)+"%").join(",")+")"});
+  for(const m of [rise,set]) ruler.append(h("i",{class:"sunmark",style:"left:"+pct(m)+"%"}));
+  list.forEach((e,i)=>{
+    const s=mins(e.start); if(s===null||s>=B||e.optional) return;
+    const end=mins(e.end)??Math.min(B,list[i+1]?mins(list[i+1].start):B);
+    if(end<=A) return;
+    ruler.append(h("button",{class:"seg t-"+typeOf(e),type:"button",title:e.start+" "+str(e.title),"aria-label":e.start+" "+str(e.title),style:"left:"+pct(s)+"%;width:"+Math.max(.6,pct(end)-pct(s))+"%",on:{click:()=>$("ev-"+e.id)?.scrollIntoView({block:"center"})}}));
+  });
+  const ticks=h("div",{class:"ticks","aria-hidden":"true"},[240,480,720,960,1140,1320].map(m=>h("span",{style:"left:"+pct(m)+"%"},hhmm(m))));
+  return h("div",{class:"light"},
+    h("div",{class:"sunline"},
+      h("span",{},"Trời hửng ",h("b",{},str(day.dawn))),
+      h("span",{},"Mặt trời mọc ",h("b",{},day.sunrise)),
+      h("span",{},"Giờ vàng sáng đến ",h("b",{},str(day.gmEnd))),
+      h("span",{},"Giờ vàng chiều từ ",h("b",{},str(day.geStart))),
+      h("span",{},"Mặt trời lặn ",h("b",{},day.sunset))),
+    ruler,ticks);
+}
+
+function renderEvent(e,isNow){
+  const t=typeOf(e);
+  return h("li",{class:"ev t-"+t+(e.optional?" opt":"")+(isNow?" now":""),id:"ev-"+e.id},
+    h("div",{class:"time"},str(e.start),e.end?h("span",{},"đến "+e.end):null),
+    h("div",{class:"rail","aria-hidden":"true"}),
+    h("div",{class:"card"},
+      h("div",{},h("span",{class:"kind"},TYPES[t]),e.optional?h("span",{class:"tag"},"Tùy chọn"):null,isNow?h("span",{class:"tag pick"},"Đang diễn ra"):null),
+      h("h3",{},str(e.title)),
+      e.desc?h("p",{},e.desc):null,
+      e.note?h("div",{class:"note"},e.note):null,
+      (safeUrl(e.url)||state.editing)?h("div",{class:"links"},mapLink(e.url,e.place?"Google Maps: "+e.place:null),editBtn("events",e)):null));
+}
+
+function dayText(day,list){
+  const lines=[str(day.label)+": "+str(day.title)];
+  if(day.sunrise) lines.push("Mặt trời mọc "+day.sunrise+", lặn "+str(day.sunset));
+  for(const e of list){
+    lines.push("",str(e.start)+(e.end?"–"+e.end:"")+"  "+(e.optional?"(Tùy chọn) ":"")+str(e.title));
+    if(e.note) lines.push("Lưu ý: "+e.note);
+    if(safeUrl(e.url)) lines.push(e.url);
+  }
+  return lines.join("\n");
+}
+async function copyDay(day){
+  const text=dayText(day,eventsOf(day.id));
+  try{await navigator.clipboard.writeText(text);toast("Đã sao chép lịch "+day.label+". Dán vào Zalo để gửi.")}
+  catch(_){
+    const ta=h("textarea",{id:"copyArea",readonly:true,style:"min-height:50vh"});ta.value=text;
+    $("dlg").replaceChildren(h("form",{method:"dialog"},h("h2",{},"Chọn và sao chép"),h("label",{class:"field"},"Nội dung lịch",ta),h("div",{class:"formfoot"},h("button",{class:"btn primary"},"Đóng"))));
+    $("dlg").showModal();ta.select();
+  }
+}
+
+/* ---------- money, all amounts are stored in thousands of dong ---------- */
+const num=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null;
+const byOrder=(a,b)=>(a.order??999)-(b.order??999);
+const vn=(n,d)=>n.toLocaleString("vi-VN",{maximumFractionDigits:d||0});
+function money(lo,hi){
+  const one=k=>k>=1000?vn(k/1000,2)+" triệu":vn(k)+"k";
+  if(Math.round(lo)===Math.round(hi)) return one(lo);
+  if(lo>=1000&&hi>=1000) return vn(lo/1000,2)+"–"+vn(hi/1000,2)+" triệu";
+  if(lo<1000&&hi<1000) return vn(lo)+"–"+vn(hi)+"k";
+  return one(lo)+" – "+one(hi);
+}
+function priceOf(x){
+  const a=num(x.min),b=num(x.max);
+  if(a===null&&b===null) return null;
+  return{lo:a??b,hi:Math.max(a??b,b??a),open:b===null};
+}
+const party=()=>{const b=state.budget||{};return{people:Math.max(1,num(b.people)||6),bikes:num(b.bikes)??3,stayMax:num(b.stayMax)}};
+function costLine(c){
+  const {people,bikes}=party(),p=priceOf(c),qty=num(c.qty)??1;
+  const mult=c.basis==="bike"?bikes:c.basis==="group"?1:people;
+  const on=!c.optional||state.extra.has(c.id);
+  return{c,p,qty,mult,on,lo:p?p.lo*qty*mult:0,hi:p?p.hi*qty*mult:0};
+}
+function totals(){
+  const lines=[...state.costs].sort(byOrder).map(costLine);
+  const inc=lines.filter(l=>l.on);
+  return{lines,lo:inc.reduce((a,l)=>a+l.lo,0),hi:inc.reduce((a,l)=>a+l.hi,0),missing:inc.filter(l=>!l.p)};
+}
+function costRow(l){
+  const {c,p}=l,{people,bikes}=party();
+  const who=c.basis==="bike"?bikes+" xe":c.basis==="group"?"cả nhóm":people+" người";
+  const calc=p?[money(p.lo,p.hi),l.qty+" "+(str(c.unit)||"lần"),who].join(" × "):"";
+  const title=c.optional
+    ?h("label",{for:"x-"+c.id},h("input",{type:"checkbox",id:"x-"+c.id,checked:l.on,on:{change:ev=>{state.extra[ev.target.checked?"add":"delete"](c.id);render();$("x-"+c.id)?.focus({preventScroll:true})}}}),h("b",{},str(c.name)+" (tùy chọn)"))
+    :h("b",{},str(c.name));
+  return h("div",{class:"crow"+(l.on?"":" off"),id:"cost-"+c.id},
+    h("div",{class:"cname"},title,calc?h("small",{},calc):null,c.note?h("small",{},c.note):null,editBtn("costs",c)),
+    h("div",{class:"amt"},h("small",{},"Cả nhóm"),p?money(l.lo,l.hi):"Chưa có giá"),
+    h("div",{class:"amt"},h("small",{},"Mỗi người"),p?money(l.lo/people,l.hi/people):"Chưa có giá"));
+}
+function renderCosts(ready){
+  const box=$("sec-costs");box.hidden=!ready||(!state.costs.length&&!state.editing);
+  const {people,bikes}=party(),t=totals(),b=state.budget||{};
+  const groups=[...new Set(t.lines.map(l=>str(l.c.group)))];
+  box.replaceChildren(h("h2",{class:"sec"},"Chi phí dự trù"),
+    h("p",{class:"lead"},str(b.costNote)||"Số tiền ước tính cho cả chuyến."),
+    h("div",{class:"totals","aria-live":"polite"},
+      h("div",{class:"total"},"Mỗi người",h("strong",{id:"perPerson"},money(t.lo/people,t.hi/people))),
+      h("div",{class:"total"},"Cả nhóm "+people+" người, "+bikes+" xe máy",h("strong",{id:"groupTotal"},money(t.lo,t.hi)))),
+    t.missing.length?h("p",{class:"missing"},"Tổng chưa gồm "+t.missing.length+" khoản chưa có giá: "+t.missing.map(l=>str(l.c.name)).join("; ")+"."):"",
+    state.costs.some(c=>c.optional)?h("p",{class:"lead"},"Đánh dấu khoản tùy chọn để cộng thử vào tổng. Lựa chọn này chỉ hiện trên máy của bạn."):"",
+    ...groups.map(g=>{
+      const ls=t.lines.filter(l=>str(l.c.group)===g),inc=ls.filter(l=>l.on&&l.p);
+      return h("div",{},h("h3",{class:"grouphead"},g+(inc.length?": "+money(inc.reduce((a,l)=>a+l.lo,0)/people,inc.reduce((a,l)=>a+l.hi,0)/people)+" mỗi người":"")),
+        h("div",{class:"costs"},h("div",{class:"crow head","aria-hidden":"true"},h("div",{},"Khoản"),h("div",{class:"amt"},"Cả nhóm"),h("div",{class:"amt"},"Mỗi người")),ls.map(costRow)));
+    }),
+    state.editing?h("div",{class:"dayactions"},addBtn("costs",{order:state.costs.length+1,basis:"person",qty:1},"Thêm khoản chi"),h("button",{class:"btn",type:"button",id:"editBudget",on:{click:()=>openForm("budget",{id:"budget",...party(),...state.budget})}},"Sửa số người, số xe, ghi chú")):"");
+}
+function stayCard(s){
+  const {people,stayMax}=party(),p=priceOf(s),each=s.basis==="person";
+  const lo=p?(each?p.lo:p.lo/people):0,hi=p?(each?p.hi:p.hi/people):0;
+  const fit=!p||stayMax===null?null:hi<=stayMax?["ok","Trong ngân sách"]:lo<=stayMax?["","Sát ngân sách"]:["warn","Vượt ngân sách"];
+  const from=p&&p.open?"Từ ":"";
+  return h("article",{class:"item",id:"stay-"+s.id},
+    h("div",{class:"tags"},s.pick?h("span",{class:"tag pick"},"Đề xuất"):null,s.type?h("span",{class:"tag"},s.type):null,fit?h("span",{class:"tag "+fit[0]},fit[1]):null),
+    h("h3",{},str(s.name)),
+    h("p",{class:"price"},p?from+money(lo,hi)+"/người/đêm":"Chưa có giá, gọi hỏi"),
+    p&&!each?h("p",{},from+money(p.lo,p.hi)+"/đêm cho cả nhóm, chia "+people+" người"):null,
+    s.rating?h("p",{class:"best"},s.rating):null,
+    s.info?h("p",{},s.info):null,s.phone?h("p",{},"Điện thoại: "+s.phone):null,
+    h("div",{class:"links"},mapLink(s.url),editBtn("stays",s)));
+}
+function renderStays(ready){
+  const box=$("sec-stays");box.hidden=!ready||(!state.stays.length&&!state.editing);
+  const b=state.budget||{};
+  box.replaceChildren(h("h2",{class:"sec"},"Chỗ ở cho "+party().people+" người"),
+    h("p",{class:"lead"},str(b.stayNote)||"Gợi ý chỗ ở."),
+    h("div",{class:"grid"},[...state.stays].sort(byOrder).map(stayCard)),
+    state.editing?h("p",{},addBtn("stays",{order:state.stays.length+1,basis:"group"},"Thêm chỗ ở")):"");
+}
+
+function render(){
+  const m=state.meta;
+  if(m){
+    $("project").textContent=str(m.project);$("title").textContent=str(m.title);$("dates").textContent=str(m.dates);
+    $("intro").textContent=str(m.intro);$("footnote").textContent=str(m.footnote);
+    if(safeUrl(m.listUrl)) $("listLink").href=m.listUrl;
+  }
+  $("editMeta").hidden=!state.editing;
+  const note=state.offline?"Chưa kết nối được máy chủ. Đang xem bản đã lưu trên máy này.":state.editing?"Đang chỉnh sửa. Thay đổi được lưu ngay, máy khác thấy sau khoảng 30 giây.":"";
+  $("banner").hidden=!note;$("banner").textContent=note;
+
+  const nav=state.days.map(d=>h("button",{class:"btn",type:"button",on:{click:()=>go("day-"+d.id)}},str(d.short)));
+  if(state.days.length) nav.push(...[["sec-costs","Chi phí"],["sec-stays","Chỗ ở"],["sec-places","Địa điểm"],["sec-food","Quán ăn"],["sec-todos","Cần chốt"]].map(([id,l])=>h("button",{class:"btn",type:"button",on:{click:()=>go(id)}},l)));
+  nav.push(h("span",{class:"spacer"}));
+  if(state.editing) nav.push(h("button",{class:"btn",id:"logoutBtn",type:"button",on:{click:logout}},"Đăng xuất"));
+  if(state.canEdit) nav.push(h("button",{class:"btn",id:"editBtn",type:"button","aria-pressed":String(state.editing),on:{click:()=>{state.editing=!state.editing;render()}}},state.editing?"Xong":"Chỉnh sửa"));
+  else nav.push(h("button",{class:"btn",id:"loginBtn",type:"button",on:{click:openLogin}},"Đăng nhập chỉnh sửa"));
+  const x=$("nav").scrollLeft;$("nav").replaceChildren(...nav);$("nav").scrollLeft=x;
+
+  const {now}=currentEvent();
+  const days=state.days.map(day=>{
+    const list=eventsOf(day.id),dm=/(\d{4})-(\d{2})-(\d{2})/.exec(day.id)||[];
+    return h("section",{id:"day-"+day.id},
+      h("div",{class:"dayhead"},
+        h("div",{class:"daynum"},dm[3]||"",h("small",{},str(day.weekday))),
+        h("div",{},h("h2",{},str(day.title)),day.summary?h("p",{},day.summary):null,
+          h("div",{class:"dayactions"},
+            mapLink(day.route1Url,day.route1Label||"Xem lộ trình"),mapLink(day.route2Url,day.route2Label||"Xem lộ trình 2"),
+            h("button",{class:"btn small",type:"button",on:{click:()=>copyDay(day)}},"Sao chép lịch ngày này"),
+            editBtn("days",day,"Sửa thông tin ngày")))),
+      renderRuler(day,list),
+      h("ol",{class:"timeline"},list.map(e=>renderEvent(e,now&&now.id===e.id))),
+      state.editing?h("div",{class:"addrow"},addBtn("events",{day:day.id},"Thêm hoạt động")):null);
+  });
+  if(state.days.length) $("days").replaceChildren(...days);
+
+  const ready=state.days.length>0;
+  renderCosts(ready);renderStays(ready);
+
+  const sp=$("sec-places");sp.hidden=!ready;
+  sp.replaceChildren(h("h2",{class:"sec"},"Địa điểm trong danh sách"),h("p",{class:"lead"},"Khung giờ nên đến và tình trạng cần biết của từng điểm."),
+    h("div",{class:"grid"},[...state.places].sort(byOrder).map(p=>h("article",{class:"item"},
+      h("div",{},h("span",{class:"tag"+(p.warn?" warn":"")},str(p.status))),
+      h("h3",{},str(p.name)),h("p",{class:"best"},str(p.best)),p.note?h("p",{},p.note):null,
+      h("div",{class:"links"},mapLink(p.url),mapLink(p.dirUrl,"Chỉ đường"),editBtn("places",p))))),
+    state.editing?h("p",{},addBtn("places",{order:state.places.length+1},"Thêm địa điểm")):"");
+
+  const sf=$("sec-food");sf.hidden=!ready;
+  const groups=[...new Set([...state.food].sort(byOrder).map(f=>str(f.group)))].sort();
+  sf.replaceChildren(h("h2",{class:"sec"},"Gợi ý ăn uống"),h("p",{class:"lead"},"Giờ mở cửa và điểm đánh giá lấy từ Google ngày 02.12.2026. Gọi trước khi đi."),
+    ...groups.flatMap(g=>[h("h3",{class:"grouphead"},g),
+      h("div",{class:"grid"},state.food.filter(f=>str(f.group)===g).sort(byOrder).map(f=>h("article",{class:"item"},
+        f.pick?h("div",{},h("span",{class:"tag pick"},"Đang xếp trong lịch")):null,
+        h("h3",{},str(f.name)),
+        h("p",{class:"best"},[f.hours,f.rating].filter(Boolean).join("  ·  ")),
+        f.info?h("p",{},f.info):null,f.phone?h("p",{},"Điện thoại: "+f.phone):null,
+        h("div",{class:"links"},mapLink(f.url),editBtn("food",f)))))]),
+    state.editing?h("p",{},addBtn("food",{order:state.food.length+1},"Thêm quán")):"");
+
+  const st=$("sec-todos");st.hidden=!ready;
+  st.replaceChildren(h("h2",{class:"sec"},"Cần chốt trước ngày đi"),h("p",{class:"lead"},state.canEdit?"Đánh dấu khi đã xong.":"Đăng nhập chỉnh sửa để đánh dấu việc đã xong."),
+    h("ul",{class:"todos"},[...state.todos].sort(byOrder).map(t=>h("li",{class:t.done?"done":""},
+      h("input",{type:"checkbox",id:"todo-"+t.id,checked:!!t.done,disabled:!state.canEdit,on:{change:ev=>save("todos",t.id,{...strip(t),done:ev.target.checked})}}),
+      h("label",{for:"todo-"+t.id},str(t.text)),editBtn("todos",t)))),
+    state.editing?h("p",{},addBtn("todos",{order:state.todos.length+1},"Thêm việc")):"");
+  renderStatus();
+}
+
+/* ---------- editing ---------- */
+const F=(k,label,type,extra)=>({k,label,type:type||"text",...extra});
+const FORMS={
+  events:{name:"hoạt động",fields:()=>[
+    F("day","Ngày","select",{options:state.days.map(d=>[d.id,d.label])}),
+    F("start","Bắt đầu","time",{half:true,required:true}),F("end","Kết thúc","time",{half:true}),
+    F("type","Loại","select",{options:Object.entries(TYPES)}),
+    F("title","Tên hoạt động","text",{required:true}),F("desc","Mô tả","area"),F("note","Lưu ý quan trọng","area"),
+    F("place","Tên địa điểm trên nút bản đồ"),F("url","Link Google Maps","url"),
+    F("optional","Đây là hoạt động tùy chọn","check")]},
+  days:{name:"ngày",noDelete:true,fields:()=>[
+    F("label","Nhãn ngày"),F("short","Tên ngắn trên thanh chọn ngày"),F("title","Tiêu đề ngày","text",{required:true}),F("summary","Tóm tắt","area"),
+    F("dawn","Trời hửng","time",{half:true}),F("sunrise","Mặt trời mọc","time",{half:true}),F("gmEnd","Giờ vàng sáng đến","time",{half:true}),F("geStart","Giờ vàng chiều từ","time",{half:true}),F("sunset","Mặt trời lặn","time",{half:true}),F("dusk","Tối hẳn","time",{half:true}),
+    F("route1Label","Tên nút lộ trình 1"),F("route1Url","Link lộ trình 1","url"),F("route2Label","Tên nút lộ trình 2"),F("route2Url","Link lộ trình 2","url")]},
+  places:{name:"địa điểm",fields:()=>[F("name","Tên địa điểm","text",{required:true}),F("status","Nhãn tình trạng"),F("warn","Tô màu cảnh báo","check"),F("best","Khung giờ nên đến"),F("note","Ghi chú","area"),F("url","Link Google Maps","url"),F("dirUrl","Link chỉ đường","url"),F("order","Thứ tự","number")]},
+  food:{name:"quán ăn",fields:()=>[F("name","Tên quán","text",{required:true}),F("group","Nhóm (ví dụ: 17.12 · Trưa)","text",{required:true}),F("hours","Giờ mở cửa"),F("rating","Đánh giá"),F("info","Ghi chú","area"),F("phone","Điện thoại"),F("url","Link Google Maps","url"),F("pick","Đang xếp trong lịch","check"),F("order","Thứ tự","number")]},
+  costs:{name:"khoản chi",fields:()=>[
+    F("name","Tên khoản chi","text",{required:true}),F("group","Nhóm (ví dụ: Di chuyển)","text",{required:true}),
+    F("basis","Cách nhân","select",{options:[["person","Giá cho mỗi người"],["bike","Giá cho mỗi xe máy"],["group","Giá chung cả nhóm"]]}),
+    F("min","Giá thấp nhất (nghìn đồng)","number",{half:true,empty:null}),F("max","Giá cao nhất (nghìn đồng)","number",{half:true,empty:null}),
+    F("qty","Số lần","number",{half:true,empty:1}),F("unit","Đơn vị (lượt, ngày, đêm)","text",{half:true}),
+    F("optional","Khoản tùy chọn, không cộng sẵn vào tổng","check"),F("note","Ghi chú","area"),F("order","Thứ tự","number")]},
+  stays:{name:"chỗ ở",fields:()=>[
+    F("name","Tên chỗ ở","text",{required:true}),F("type","Loại (nhà nguyên căn, khách sạn, dorm)"),
+    F("basis","Giá bên dưới tính cho","select",{options:[["group","Cả nhóm, một đêm"],["person","Mỗi người, một đêm"]]}),
+    F("min","Giá thấp nhất (nghìn đồng)","number",{half:true,empty:null}),F("max","Giá cao nhất (nghìn đồng)","number",{half:true,empty:null}),
+    F("rating","Đánh giá"),F("info","Ghi chú","area"),F("phone","Điện thoại"),F("url","Link Google Maps","url"),F("pick","Đề xuất","check"),F("order","Thứ tự","number")]},
+  budget:{name:"cách tính chi phí",noDelete:true,path:"meta/budget",fields:()=>[
+    F("people","Số người","number",{half:true,required:true,whole:true,least:1}),F("bikes","Số xe máy","number",{half:true,required:true,whole:true}),
+    F("stayMax","Ngân sách chỗ ở tối đa (nghìn đồng/người/đêm)","number",{empty:null}),
+    F("costNote","Ghi chú mục chi phí","area"),F("stayNote","Ghi chú mục chỗ ở","area")]},
+  todos:{name:"việc cần chốt",fields:()=>[F("text","Việc cần làm","area",{required:true}),F("done","Đã xong","check"),F("order","Thứ tự","number")]},
+  meta:{name:"phần đầu trang",noDelete:true,path:"meta/trip",fields:()=>[F("project","Tên dự án"),F("title","Tiêu đề","text",{required:true}),F("dates","Ngày đi"),F("intro","Giới thiệu","area"),F("listUrl","Link danh sách địa điểm","url"),F("footnote","Ghi chú cuối trang","area")]}
+};
+const strip=o=>{const c={...o};delete c.id;return c};
+const ERRORS={
+  wrong_password:"Mật khẩu không đúng. Nếu mật khẩu vừa đổi, hãy đóng hộp này rồi đăng nhập lại.",
+  too_many:"Nhập sai quá nhiều lần. Đợi 15 phút rồi thử lại.",
+  invalid:"Không lưu được: dữ liệu chưa hợp lệ hoặc quá dài.",
+  no_storage:"Chưa nối cơ sở dữ liệu nên chưa lưu được. Xem bước 2 trong README.",
+  no_password:"Chưa đặt biến EDIT_PASSWORD trên Vercel. Xem bước 3 trong README.",
+  storage_error:"Cơ sở dữ liệu đang lỗi. Thử lại sau ít phút."
+};
+const errText=e=>ERRORS[e&&e.code]||"Chưa lưu được. Kiểm tra mạng rồi thử lại.";
+async function save(col,id,data){
+  try{await state.db.doc(col+"/"+id).set(data);return true}
+  catch(e){toast(errText(e));render();return false}
+}
+function openForm(col,item,preset){
+  const def=FORMS[col],dlg=$("dlg"),src=item||preset||{},inputs={};
+  const err=h("p",{class:"error",role:"alert",hidden:true});
+  const fields=def.fields().map(f=>{
+    let input;
+    if(f.type==="select"){input=h("select",{},f.options.map(([v,l])=>h("option",{value:v},l)));input.value=src[f.k]??f.options[0]?.[0]}
+    else if(f.type==="area"){input=h("textarea",{});input.value=str(src[f.k])}
+    else if(f.type==="check"){input=h("input",{type:"checkbox"});input.checked=!!src[f.k]}
+    else{input=h("input",{type:f.type==="url"?"text":f.type,step:f.type==="number"?"any":null,inputmode:f.type==="url"?"url":null,placeholder:f.type==="url"?"https://maps.app.goo.gl/…":null});input.value=src[f.k]??""}
+    input.id="f-"+f.k;if(f.required) input.required=true;
+    inputs[f.k]={f,input};
+    return f.type==="check"?h("label",{class:"field check"},input,f.label):h("label",{class:"field"+(f.half?" half":"")},f.label,input);
+  });
+  let shift=null;
+  if(col==="events"&&item){shift=h("input",{type:"checkbox",id:"f-shift"});fields.push(h("label",{class:"field check"},shift,"Nếu đổi giờ bắt đầu, dời các hoạt động phía sau trong ngày cùng số phút"))}
+  const saveBtn=h("button",{class:"btn primary",type:"submit"},"Lưu");
+  let armed=false;
+  const del=item&&!def.noDelete?h("button",{class:"btn danger",type:"button",on:{click:async()=>{
+    if(!armed){armed=true;del.textContent="Bấm lần nữa để xóa";return}
+    try{await state.db.doc(col+"/"+item.id).delete();dlg.close();toast("Đã xóa "+def.name+".","Hoàn tác",()=>save(col,item.id,strip(item)))}
+    catch(e){err.textContent=errText(e);err.hidden=false}
+  }}},"Xóa"):null;
+  const form=h("form",{novalidate:true},h("h2",{},(item?"Sửa ":"Thêm ")+def.name),fields,err,
+    h("div",{class:"formfoot"},del,h("span",{class:"spacer"}),h("button",{class:"btn",type:"button",on:{click:()=>dlg.close()}},"Hủy"),saveBtn));
+  form.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    const data=item?strip(item):{...preset};
+    for(const [k,{f,input}] of Object.entries(inputs)){
+      let v=f.type==="check"?input.checked:input.value.trim();
+      if(f.required&&!v) return fail("Hãy điền ô “"+f.label+"”.",input);
+      if(f.type==="url"&&v&&!safeUrl(v)) return fail("Link ở ô “"+f.label+"” phải bắt đầu bằng https://",input);
+      if(f.type==="number"){
+        if(input.validity.badInput) return fail("Ô “"+f.label+"” chỉ nhận số.",input);
+        v=v===""?("empty" in f?f.empty:999):Number(v);
+        if(v!==null&&(v<(f.least||0)||(f.whole&&!Number.isInteger(v)))) return fail("Số ở ô “"+f.label+"” chưa hợp lệ.",input);
+      }
+      data[k]=v;
+    }
+    if(inputs.min&&data.min!==null&&data.max!==null&&data.max<data.min) return fail("Giá cao nhất phải bằng hoặc lớn hơn giá thấp nhất.",inputs.max.input);
+    if(col==="events"&&data.end&&mins(data.end)<mins(data.start)) return fail("Giờ kết thúc phải sau giờ bắt đầu.",inputs.end.input);
+    saveBtn.disabled=true;saveBtn.textContent="Đang lưu…";
+    const id=item?item.id:col.slice(0,1)+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const moved=shift&&shift.checked&&data.day===item.day?mins(data.start)-mins(item.start):0;
+    const later=moved?eventsOf(item.day).filter(e=>e.id!==item.id&&mins(e.start)>mins(item.start)):[];
+    try{
+      const ops=[{op:"set",path:def.path||col+"/"+id,data}];
+      for(const e of later){
+        const next={...strip(e),start:hhmm(mins(e.start)+moved)};
+        if(e.end) next.end=hhmm(mins(e.end)+moved);
+        ops.push({op:"set",path:"events/"+e.id,data:next});
+      }
+      await state.db.batch(ops);
+      dlg.close();toast(later.length?"Đã lưu và dời "+later.length+" hoạt động phía sau.":"Đã lưu.");
+    }catch(e){saveBtn.disabled=false;saveBtn.textContent="Lưu";fail(errText(e))}
+  });
+  function fail(msg,input){err.textContent=msg;err.hidden=false;input?.focus()}
+  dlg.replaceChildren(form);dlg.showModal();
+}
+$("editMeta").addEventListener("click",()=>openForm("meta",state.meta?{id:"trip",...state.meta}:null,{}));
+
+let toastTimer;
+function toast(msg,action,fn){
+  const t=$("toast");clearTimeout(toastTimer);
+  t.replaceChildren(h("span",{},msg),action?h("button",{type:"button",on:{click:()=>{t.hidden=true;fn()}}},action):"");
+  t.hidden=false;toastTimer=setTimeout(()=>t.hidden=true,action?8000:3500);
+}
+
+/* ---------- data: reads and writes go through /api/data ---------- */
+const API="/api/data",KEY="dalat-edit-key",CACHE="dalat-cache-v1",EVERY=30000;
+const COLS=["days","events","costs","stays","places","food","todos"];
+const local={
+  get(k){try{return localStorage.getItem(k)}catch(_){return null}},
+  set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}
+};
+let docs=null,editKey=local.get(KEY)||"",server={storage:false,canLogin:false},writes=0;
+
+function message(title,sub){$("status").replaceChildren(h("b",{},title),h("span",{class:"sub"},sub))}
+const fingerprint=d=>JSON.stringify(Object.keys(d).sort().map(k=>[k,d[k]]));
+function publish(){
+  const paths=Object.keys(docs).sort();
+  for(const col of COLS){
+    state[col]=paths.filter(p=>p.startsWith(col+"/")).map(p=>({...docs[p],id:p.slice(col.length+1)}));
+    state.loaded.add(col);
+  }
+  state.meta=docs["meta/trip"]||null;state.budget=docs["meta/budget"]||null;
+  render();
+}
+function setAccess(){
+  state.canEdit=!!editKey&&server.storage&&server.canLogin;
+  if(!state.canEdit) state.editing=false;
+}
+
+async function send(ops,password){
+  let res;
+  try{res=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password,ops})})}
+  catch(_){throw{code:"network"}}
+  if(res.ok) return;
+  const body=await res.json().catch(()=>({}));
+  throw{code:body.error||"server"};
+}
+async function write(ops){
+  writes++;
+  try{await send(ops,editKey)}
+  catch(e){
+    if(e.code==="wrong_password"){editKey="";local.set(KEY,null);setAccess();render()}
+    throw e;
+  }
+  writes++;
+  for(const o of ops){if(o.op==="set") docs[o.path]=o.data;else delete docs[o.path]}
+  local.set(CACHE,JSON.stringify(docs));
+  publish();
+}
+state.db={
+  batch:write,
+  doc:path=>({set:data=>write([{op:"set",path,data}]),delete:()=>write([{op:"delete",path}])})
+};
+
+let loading=false;
+async function refresh(){
+  if(loading) return;
+  loading=true;
+  const mine=writes;
+  try{
+    const res=await fetch(API,{cache:"no-store"});
+    if(!res.ok) throw new Error(res.status);
+    const body=await res.json();
+    if(mine!==writes) return; /* vừa lưu từ máy này: bỏ bản đọc cũ */
+    const changed=!docs||state.offline||server.storage!==body.storage||server.canLogin!==body.canLogin||fingerprint(docs)!==fingerprint(body.docs);
+    server={storage:!!body.storage,canLogin:!!body.canLogin};
+    state.offline=false;docs=body.docs;setAccess();
+    if(changed){
+      local.set(CACHE,JSON.stringify(docs));publish();
+      if(!state.days.length) message("Chưa có dữ liệu lịch trình","Đăng nhập chỉnh sửa để thêm.");
+    }
+  }catch(_){
+    if(!docs) message("Chưa tải được dữ liệu","Kiểm tra kết nối mạng. Trang sẽ tự thử lại.");
+    else if(!state.offline){state.offline=true;render()}
+  }finally{loading=false}
+}
+
+function openLogin(){
+  const dlg=$("dlg"),cancel=label=>h("button",{class:"btn",type:"button",on:{click:()=>dlg.close()}},label);
+  if(!server.storage||!server.canLogin){
+    const why=state.offline?"Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.":!server.storage?ERRORS.no_storage:ERRORS.no_password;
+    dlg.replaceChildren(h("form",{method:"dialog"},h("h2",{},"Chưa chỉnh sửa được"),h("p",{class:"error"},why),h("div",{class:"formfoot"},h("span",{class:"spacer"}),cancel("Đóng"))));
+    dlg.showModal();return;
+  }
+  const input=h("input",{type:"password",id:"f-password",autocomplete:"current-password"});
+  const err=h("p",{class:"error",role:"alert",hidden:true});
+  const ok=h("button",{class:"btn primary",type:"submit"},"Đăng nhập");
+  const form=h("form",{novalidate:true},h("h2",{},"Đăng nhập chỉnh sửa"),h("label",{class:"field"},"Mật khẩu của nhóm",input),err,
+    h("div",{class:"formfoot"},h("span",{class:"spacer"}),cancel("Hủy"),ok));
+  const fail=msg=>{err.textContent=msg;err.hidden=false;ok.disabled=false;input.focus()};
+  form.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    const value=input.value;
+    if(!value) return fail("Hãy nhập mật khẩu.");
+    ok.disabled=true;
+    try{await send([],value)}
+    catch(e){return fail(e.code==="wrong_password"?"Mật khẩu chưa đúng.":e.code==="network"?"Chưa đăng nhập được. Kiểm tra mạng rồi thử lại.":errText(e))}
+    editKey=value;local.set(KEY,value);setAccess();state.editing=true;
+    dlg.close();render();toast("Đã đăng nhập. Bấm Sửa ở mục cần đổi.");
+  });
+  dlg.replaceChildren(form);dlg.showModal();input.focus();
+}
+function logout(){editKey="";local.set(KEY,null);setAccess();render();toast("Đã đăng xuất.")}
+
+function start(){
+  try{
+    const cached=JSON.parse(local.get(CACHE));
+    if(cached&&typeof cached==="object"){docs=cached;publish()}
+  }catch(_){}
+  refresh();
+  const visible=()=>document.visibilityState==="visible";
+  setInterval(()=>{if(visible()) refresh()},EVERY);
+  document.addEventListener("visibilitychange",()=>{if(visible()) refresh()});
+  window.addEventListener("online",refresh);
+  const key=()=>{const c=currentEvent();return[vnNow().date,c.now?.id,c.next?.id].join("|")};
+  let last=key();
+  setInterval(()=>{const k=key();if(k!==last&&!$("dlg").open){last=k;render()}},30000);
+}
+start();
+})();
+</script>
+</body>
+</html>
